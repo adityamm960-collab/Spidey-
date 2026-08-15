@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spidey.MVP — Spider Ops</title>
+<style>
+:root{--bg:#050507;--card:#111216;--text:#f7f7f8;--muted:#a8a8b3;--red:#ef233c;--red2:#ff6575;--green:#22c55e;--line:#34343d}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#050507;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:linear-gradient(30deg,transparent 48%,#ef233c 49%,transparent 50%),linear-gradient(150deg,transparent 48%,#ef233c 49%,transparent 50%);background-size:180px 180px;z-index:-1}
+.wrap{max-width:760px;margin:auto;padding:14px 11px 55px}.hero{position:relative;overflow:hidden;padding:20px;border:1px solid #ef233c66;border-radius:22px;background:linear-gradient(145deg,#171217,#0b0b0f);box-shadow:0 10px 35px #0009,0 0 35px #ef233c18}
+h1{margin:0;font-size:28px}.sub{color:var(--muted);margin-top:5px;font-size:13px}.badge{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:999px;background:#ef233c18;color:#ff9aa6;border:1px solid #ef233c44;font-size:12px}
+.scope{position:absolute;right:20px;top:20px;width:68px;height:68px;border:1px solid #ef233c66;border-radius:50%;opacity:.8}.scope:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#ef233c66}.scope:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#ef233c66}.scope i{position:absolute;inset:17px;border:1px solid #ef233c88;border-radius:50%}
+.bar{height:10px;background:#202027;border-radius:99px;overflow:hidden;margin-top:17px}.fill{height:100%;width:0;background:linear-gradient(90deg,#a90d24,#ef233c,#ff6575);box-shadow:0 0 12px #ef233c88;transition:.25s}.ptext{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.stat{padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;margin-top:4px;font-size:17px}
+.schedule{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.slot{padding:10px;border:1px solid var(--line);border-radius:12px;background:#0e0e12;font-size:12px}.slot b{display:block}.slot span{color:var(--muted)}
+.controls{display:flex;gap:7px;overflow:auto;position:sticky;top:0;padding:9px 0;background:#050507ee;backdrop-filter:blur(10px);z-index:5}.controls button{white-space:nowrap}
+button{border:1px solid #3b3b45;background:#15151a;color:#fff;border-radius:11px;padding:10px 12px;font-weight:700}.primary{background:#c9142d;border-color:var(--red)}
+.quote{padding:11px 13px;border:1px dashed #7b1d2b;border-radius:13px;color:#e5b7bd;text-align:center;font-size:13px;margin:4px 0 12px}
+.day{border:1px solid #303039;border-radius:18px;background:linear-gradient(145deg,#121318,#0d0d11);margin:10px 0;overflow:hidden;box-shadow:0 8px 24px #0007}.day.complete{border-color:#9b1628;box-shadow:0 0 0 1px #ef233c33,0 8px 25px #0007}.dayhead{display:flex;justify-content:space-between;align-items:center;padding:14px}.daynum{font-weight:800}.date{color:var(--muted);font-size:12px;margin-top:2px}.score{font-weight:800;color:var(--red2)}
+.tasks{padding:0 10px 10px}.task{display:flex;align-items:center;gap:11px;padding:11px 6px;border-top:1px solid #202027}.task input{width:22px;height:22px;accent-color:var(--red);flex:none}.task input:disabled{accent-color:var(--green);opacity:1}.task label{font-size:14px}.task small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.note{width:100%;margin-top:8px;background:#0d0d12;border:1px solid var(--line);border-radius:10px;color:#fff;padding:9px;font:inherit}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#15151b;border:1px solid #ef233c66;color:#fff;padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px #0009;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;width:8px;height:16px;z-index:30;animation:fall 1.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:520px){.schedule{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}h1{font-size:24px}.scope{right:15px;top:18px}}
+</style>
+
+<meta name="theme-color" content="#050507">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spidey.MVP">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<div class="scope"><i></i></div>
+<h1>🕷️ SPIDEY.MVP</h1>
+<div class="sub">SPIDER OPS • SNIPER GRIND • 100 DAYS</div>
+<div class="sub">Study + Fitness + Content</div>
+<div class="badge">DAY 1 • MONDAY • 17 AUG 2026</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="ptext"><span id="progressText">0 / 800 tasks</span><span id="daysText">0 / 100 days</span></div>
+</section>
+
+<div class="stats">
+<div class="stat"><span>🔥 Streak</span><b id="streak">0 days</b></div>
+<div class="stat"><span>🏆 Best Streak</span><b id="best">0 days</b></div>
+<div class="stat"><span>🎯 Score</span><b id="score">0%</b></div>
+<div class="stat"><span>🕷️ Rank</span><b id="rank">Rookie</b></div>
+</div>
+
+<div class="schedule">
+<div class="slot"><b>🌅 05:00 AM</b><span>Wake Up</span></div>
+<div class="slot"><b>🏋️ 05:15–06:00 AM</b><span>Workout</span></div>
+<div class="slot"><b>📚 04:00–05:30 PM</b><span>Study</span></div>
+<div class="slot"><b>🎮 05:30–07:00 PM</b><span>Content / Gaming</span></div>
+<div class="slot"><b>🍽️ 07:00–08:00 PM</b><span>Dinner + Break</span></div>
+<div class="slot"><b>📚 08:00–10:00 PM</b><span>Study</span></div>
+<div class="slot"><b>🎬 10:00–10:30 PM</b><span>Content Upload</span></div>
+<div class="slot"><b>😴 10:30 PM</b><span>Sleep</span></div>
+</div>
+
+<div class="controls">
+<button class="primary" onclick="today()">📍 Today</button>
+<button onclick="completeToday()">☑️ Complete Today</button>
+<button onclick="resetAll()">↺ Reset</button>
+</div>
+<div class="quote" id="quote"></div>
+<div id="days"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const start=new Date("2026-08-17T00:00:00");
+const tasks=[
+["🌅 Wake Up","05:00 AM"],
+["🏋️ Workout","05:15–06:00 AM"],
+["📚 Study","04:00–05:30 PM"],
+["🎮 Content / Gaming","05:30–07:00 PM"],
+["🍽️ Dinner + Break","07:00–08:00 PM"],
+["📚 Study","08:00–10:00 PM"],
+["🎬 Content Upload","10:00–10:30 PM"],
+["😴 Sleep","10:30 PM"]
+];
+const key="spidey_mvp_v2";
+let state=JSON.parse(localStorage.getItem(key)||"{}");
+
+function ddate(i){let d=new Date(start);d.setDate(d.getDate()+i);return d}
+function sunday(i){return ddate(i).getDay()===0}
+function complete(n){let a=[...(state["d"+n]||Array(8).fill(false))];if(sunday(n-1))a[1]=true;return a.every(Boolean)}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}
+function render(){
+const box=document.getElementById("days");box.innerHTML="";
+let total=0,perfect=0;
+for(let i=0;i<100;i++){
+ let n=i+1,d=ddate(i),id="d"+n,a=state[id]||Array(8).fill(false),c=a.filter(Boolean).length;
+ if(sunday(i)){a[1]=true;c=a.filter(Boolean).length}
+ total+=c;if(complete(n))perfect++;
+ const card=document.createElement("section");card.className="day"+(complete(n)?" complete":"");card.id=id;
+ card.innerHTML=`<div class="dayhead"><div><div class="daynum">DAY ${String(n).padStart(2,"0")}</div><div class="date">${d.toLocaleDateString("en-IN",{weekday:"long",day:"2-digit",month:"short",year:"numeric"})}</div></div><div class="score">${c}/8</div></div>`;
+ const tasksBox=document.createElement("div");tasksBox.className="tasks";
+ tasks.forEach((t,j)=>{
+   let rest=sunday(i)&&j===1;
+   let row=document.createElement("div");row.className="task";
+   row.innerHTML=`<input type="checkbox" ${a[j]?"checked":""} ${rest?"disabled":""}><label><b>${rest?"🏖️ Workout Rest Day":t[0]}</b><small>${rest?"Recovery • No workout":t[1]}</small></label>`;
+   if(!rest)row.querySelector("input").onchange=e=>{if(!state[id])state[id]=Array(8).fill(false);state[id][j]=e.target.checked;localStorage.setItem(key,JSON.stringify(state));render();if(complete(n))celebrate()};
+   tasksBox.appendChild(row);
+ });
+ let note=document.createElement("input");note.className="note";note.placeholder="📝 Note for this day";note.value=state[id+"_note"]||"";
+ note.onchange=e=>{state[id+"_note"]=e.target.value;localStorage.setItem(key,JSON.stringify(state))};
+ tasksBox.appendChild(note);card.appendChild(tasksBox);box.appendChild(card);
+}
+let pct=Math.round(total/800*100);document.getElementById("fill").style.width=pct+"%";document.getElementById("progressText").textContent=`${total} / 800 tasks`;document.getElementById("daysText").textContent=`${perfect} / 100 days`;
+let best=0,run=0;for(let i=1;i<=100;i++){if(complete(i)){run++;best=Math.max(best,run)}else run=0}
+let current=0;for(let i=100;i>=1;i--){if(complete(i)){for(let j=i;j>=1&&complete(j);j--)current++;break}}
+document.getElementById("streak").textContent=current+" day"+(current===1?"":"s");document.getElementById("best").textContent=best+" days";document.getElementById("score").textContent=pct+"%";
+let rank=pct>=95?"Legend":pct>=80?"MVP":pct>=60?"Elite":pct>=40?"Pro":pct>=25?"Hunter":pct>=10?"Grinder":"Rookie";document.getElementById("rank").textContent=rank;
+let q=["Discipline beats motivation. 🕷️","One day. One target. One win. 🎯","Study hard. Train hard. Create harder. 🔥","Don't break the chain.","Your future MVP is built today. 🏆"];document.getElementById("quote").textContent="💬 "+q[(Math.max(0,Math.floor((Date.now()-start)/86400000)))%q.length];
+}
+function today(){let x=Math.floor((new Date(new Date().toDateString())-start)/86400000);x=Math.max(0,Math.min(99,x));document.getElementById("d"+(x+1)).scrollIntoView({behavior:"smooth",block:"center"})}
+function completeToday(){let x=Math.floor((new Date(new Date().toDateString())-start)/86400000);if(x<0||x>99){toast("Challenge starts Monday, 17 Aug 2026 🕷️");return}let id="d"+(x+1);state[id]=Array(8).fill(true);if(sunday(x))state[id][1]=true;localStorage.setItem(key,JSON.stringify(state));render();today();celebrate()}
+function resetAll(){if(confirm("Reset all 100 days?")){state={};localStorage.removeItem(key);render()}}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+function celebrate(){toast("🔥 DAY COMPLETE! SPIDEY.MVP 🕷️");for(let i=0;i<25;i++){let e=document.createElement("i");e.className="confetti";e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360} 90% 60%)`;e.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
